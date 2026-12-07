@@ -315,6 +315,7 @@ export class MemStorage implements IStorage {
         endYear: null,
         description:
           "Developing experiential partnerships, creator campaigns, and pitch strategies that connect music talent with global brands, including Shure and L'Acoustics.",
+        highlights: null,
         icon: "sparkles",
         color: "accent",
       },
@@ -326,6 +327,9 @@ export class MemStorage implements IStorage {
         endYear: 2025,
         description:
           "Produced 115+ premium video courses reaching 2.7M+ learners across LinkedIn Learning, Coursera, Microsoft, and Pluralsight. Led a cross-functional team to build custom tools that streamlined the video production process.",
+        highlights: [
+          "Produced Delegation Strategies for People-Leaders (Carol Parker Walsh Consulting Group), a 2026 Webby Award Honoree for Best Thought Leadership.",
+        ],
         icon: "video",
         color: "teal",
       },
@@ -337,6 +341,7 @@ export class MemStorage implements IStorage {
         endYear: 2021,
         description:
           "Produced live-action, animated marketing, and experiential campaigns for tech clients (SeatGeek, Zocdoc) and music industry partners (Spotify, ATO Records).",
+        highlights: null,
         icon: "film",
         color: "yellow",
       },
@@ -348,6 +353,7 @@ export class MemStorage implements IStorage {
         endYear: 2018,
         description:
           "Developed and authored technical content and interviews with industry leaders, including live sound engineers for Peter Gabriel, Paul McCartney, Aerosmith, and Miles Davis. Photographer for major industry events including NAMM conferences.",
+        highlights: null,
         icon: "lightbulb",
         color: "primary",
       },
@@ -359,6 +365,7 @@ export class MemStorage implements IStorage {
         endYear: 2016,
         description:
           "Executive produced over 150 live music sessions and multi-day experiential events. Scaled digital reach to 22M+ YouTube views while integrating strategic brand sponsorships with Heineken, Squarespace, and JanSport.",
+        highlights: null,
         icon: "video",
         color: "accent",
       },
@@ -370,6 +377,7 @@ export class MemStorage implements IStorage {
         endYear: 2014,
         description:
           "Assisted recording sessions with Drake, Cyndi Lauper, David Guetta, and LL Cool J at premier NYC studios, and engineered live recordings at venues including Blue Note Jazz Club and Newport Jazz Festival.",
+        highlights: null,
         icon: "music",
         color: "primary",
       },

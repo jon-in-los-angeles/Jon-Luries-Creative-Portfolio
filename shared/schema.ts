@@ -25,6 +25,7 @@ export const experiences = pgTable("experiences", {
   startYear: integer("start_year").notNull(),
   endYear: integer("end_year"),
   description: text("description").notNull(),
+  highlights: jsonb("highlights").$type<string[]>(),
   icon: text("icon").notNull(),
   color: text("color").notNull(),
 });

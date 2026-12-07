@@ -224,10 +224,10 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--accent);
+  background: hsl(0, 0%, 78%);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
+  background: hsl(0, 0%, 60%);
 }

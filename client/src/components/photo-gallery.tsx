@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { X, Mail, Linkedin, MapPin, Images } from "lucide-react";
+import { X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import ContactFooter from "@/components/contact-footer";
 
 type Photo = {
   id: string;
@@ -235,95 +235,52 @@ export default function PhotoGallery({ embedded = false }: { embedded?: boolean 
 
   return (
     <>
-      <div className={embedded ? "py-6 px-4 sm:px-6" : "mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12"}>
+      <div className={embedded ? "px-4 py-6 sm:px-6" : "mx-auto w-full max-w-6xl"}>
         {!embedded && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mb-10 text-center sm:mb-14"
-          >
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-gray-600">
-              <Images className="h-3 w-3 text-accent" />
-              Behind the Scenes
-            </div>
-            <h1 className="mb-3 text-2xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-              A closer look at the work in the room.
+          <header className="mb-12">
+            <h1 className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
+              A closer look at the work in the room
             </h1>
-            <p className="mx-auto max-w-xl text-sm text-gray-600 sm:text-base">
-              Sessions, sets, and the campaign art produced alongside them.
-            </p>
-          </motion.div>
+            <p className="mt-3 text-gray-600">Sessions, sets, and the campaign art produced alongside them.</p>
+          </header>
         )}
 
-        <div className="space-y-10 sm:space-y-14">
+        <div className="space-y-14">
           {photoGroups.map((group) => (
-            <div key={group.name}>
-              <div className="mb-4 sm:mb-5">
-                <h3 className="text-lg font-bold tracking-tight text-gray-900 sm:text-xl">{group.name}</h3>
+            <section key={group.name}>
+              <div className="mb-5 border-b border-gray-200 pb-3">
+                <h2 className="text-lg font-semibold tracking-tight text-gray-900">{group.name}</h2>
                 <p className="text-sm text-gray-500">{group.description}</p>
               </div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-                {group.photos.map((photo, index) => (
-                  <motion.button
+                {group.photos.map((photo) => (
+                  <button
                     key={photo.id}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-40px" }}
-                    transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3) }}
                     onClick={() => setOpenPhoto(photo)}
-                    className="group relative overflow-hidden rounded-xl border border-gray-200 bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    className="group relative overflow-hidden rounded-lg bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
                   >
                     <img
                       src={photo.src}
                       alt={photo.alt}
                       loading="lazy"
                       style={{ objectPosition: photo.objectPosition ?? "center" }}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="aspect-[4/3] w-full object-cover"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <p className="truncate text-xs font-medium text-white">{photo.caption}</p>
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <p className="truncate text-left text-xs font-medium text-white">{photo.caption}</p>
                     </div>
-                  </motion.button>
+                  </button>
                 ))}
               </div>
-            </div>
+            </section>
           ))}
         </div>
 
-        {/* Contact footer */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-12 rounded-2xl border border-gray-200 bg-white p-5 text-center shadow-sm sm:mt-16 sm:p-6"
-        >
-          <p className="mb-3 text-sm font-semibold text-gray-900">Let's connect</p>
-          <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-600">
-            <a href="mailto:jlurie.12@gmail.com" className="flex items-center gap-1.5 hover:text-gray-900 hover:underline">
-              <Mail className="h-3.5 w-3.5 text-gray-400" />
-              jlurie.12@gmail.com
-            </a>
-            <a
-              href="https://linkedin.com/in/jlurie"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-gray-900 hover:underline"
-            >
-              <Linkedin className="h-3.5 w-3.5 text-gray-400" />
-              linkedin.com/in/jlurie
-            </a>
-            <span className="flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-gray-400" />
-              Los Angeles, CA
-            </span>
-          </div>
-        </motion.div>
+        {!embedded && <ContactFooter />}
       </div>
 
       <Dialog open={!!openPhoto} onOpenChange={(open) => !open && setOpenPhoto(null)}>
-        <DialogContent className="max-w-4xl w-[95vw] max-h-[88vh] overflow-hidden rounded-[24px] p-0">
+        <DialogContent className="max-w-4xl w-[95vw] max-h-[88vh] overflow-hidden rounded-xl p-0">
           <DialogTitle className="sr-only">{openPhoto?.caption}</DialogTitle>
           <DialogDescription className="sr-only">{openPhoto?.alt}</DialogDescription>
           {openPhoto && (
@@ -336,10 +293,8 @@ export default function PhotoGallery({ embedded = false }: { embedded?: boolean 
               </button>
               <img src={openPhoto.src} alt={openPhoto.alt} className="max-h-[70vh] w-full object-contain bg-black" />
               <div className="p-4 sm:p-6">
-                <div className="mb-2 inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-gray-600">
-                  {openPhoto.category}
-                </div>
-                <p className="text-base font-medium text-gray-900">{openPhoto.caption}</p>
+                <p className="font-medium text-gray-900">{openPhoto.caption}</p>
+                <p className="mt-1 text-sm text-gray-500">{openPhoto.category}</p>
               </div>
             </div>
           )}

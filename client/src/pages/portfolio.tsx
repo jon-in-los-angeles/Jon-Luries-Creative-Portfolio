@@ -26,11 +26,11 @@ export default function Portfolio() {
   const isTheatre = view === "theatre";
 
   return (
-    <div className={`min-h-screen flex flex-col overflow-x-hidden ${isTheatre ? "bg-black" : "bg-gray-200"}`}>
+    <div className={`min-h-screen flex flex-col overflow-x-hidden ${isTheatre ? "bg-black" : "bg-white"}`}>
       <Navigation view={view} onViewChange={setView} />
       <main
         className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden ${
-          isTheatre ? "" : "px-3 py-4 sm:px-4 sm:py-5 lg:px-6 lg:py-6"
+          isTheatre ? "" : "px-4 py-10 sm:px-6 sm:py-14"
         }`}
       >
         <Suspense fallback={null}>

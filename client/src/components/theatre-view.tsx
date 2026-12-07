@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
-import { Play, X, Rocket, ArrowUpRight, Mail, Linkedin, MapPin, Clapperboard } from "lucide-react";
+import { Play, X, ArrowUpRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { categoryGroups } from "@/components/watch-section";
+import RecognitionList from "@/components/recognition";
+import ContactFooter from "@/components/contact-footer";
 import type { Video, Experience } from "@shared/schema";
 
 const getEmbedUrl = (url: string) => {
@@ -45,176 +46,116 @@ export default function TheatreView() {
 
   return (
     <>
-      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12 text-white">
-        {/* Marquee header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-8 text-center sm:mb-12"
-        >
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.3em] text-gray-300">
-            <Clapperboard className="h-3 w-3 text-yellow" />
-            Now Showing
-          </div>
-          <h1 className="mb-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
-            Selected work, presented on the big screen.
-          </h1>
-          <p className="mx-auto max-w-xl text-sm text-gray-400 sm:text-base">
-            245 videos produced &middot; 29.8M+ views &middot; 2.7M+ learners reached
-          </p>
-        </motion.div>
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 text-white sm:px-6 sm:py-14">
+        <header className="mb-10">
+          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Selected work</h1>
+          <p className="mt-3 text-gray-400">245 videos produced · 29.8M+ views · 2.7M+ learners reached</p>
+        </header>
 
-        {/* Featured presentation */}
+        {/* Featured */}
         {featured && (
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+          <button
             onClick={() => setOpenVideo(featured)}
-            className="group relative mb-12 block w-full overflow-hidden rounded-2xl border border-white/10 text-left shadow-2xl sm:mb-16"
+            className="group relative mb-14 block w-full overflow-hidden rounded-xl text-left sm:mb-20"
           >
             <img
               src={featured.thumbnailUrl}
               alt={featured.title}
-              className="h-[260px] w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[420px]"
+              className="h-[260px] w-full object-cover sm:h-[460px]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/10" />
             <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 sm:h-20 sm:w-20">
-                <Play className="ml-1 h-7 w-7 text-black sm:h-8 sm:w-8" fill="currentColor" />
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90">
+                <Play className="ml-1 h-6 w-6 text-black" fill="currentColor" />
               </div>
             </div>
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-              <span className="mb-2 inline-flex items-center rounded-full bg-yellow px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-900">
-                Featured Presentation
-              </span>
-              <h2 className="mb-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">{featured.title}</h2>
-              <p className="mb-2 max-w-2xl text-sm text-gray-300 sm:text-base">{featured.description}</p>
-              <p className="text-xs text-gray-400 sm:text-sm">
-                {featured.category} &middot; {featured.year} &middot; {featured.duration}
+              <p className="text-xs font-medium uppercase tracking-wider text-gray-400">Featured</p>
+              <h2 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{featured.title}</h2>
+              <p className="mt-2 max-w-2xl text-sm text-gray-300 sm:text-base">{featured.description}</p>
+              <p className="mt-2 text-sm text-gray-500">
+                {featured.category} · {featured.year} · {featured.duration}
               </p>
             </div>
-          </motion.button>
+          </button>
         )}
 
-        {/* Now playing, by category */}
-        <div className="space-y-10 sm:space-y-14">
+        {/* By category */}
+        <div className="space-y-14">
           {categoryGroups.map((group) => {
             const groupVideos = rest.filter((v) => v.category === group.name);
             if (groupVideos.length === 0) return null;
             return (
-              <div key={group.name}>
-                <div className="mb-4 flex items-baseline justify-between gap-3 border-b border-white/10 pb-3 sm:mb-6">
-                  <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">{group.name}</h3>
-                  <span className="hidden text-xs text-gray-500 sm:inline">{group.description}</span>
+              <section key={group.name}>
+                <div className="mb-5 border-b border-white/10 pb-3">
+                  <h3 className="text-lg font-semibold tracking-tight text-white">{group.name}</h3>
+                  <p className="text-sm text-gray-500">{group.description}</p>
                 </div>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-                  {groupVideos.map((video, index) => (
-                    <motion.button
-                      key={video.id}
-                      initial={{ opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.4) }}
-                      onClick={() => setOpenVideo(video)}
-                      className="group text-left"
-                    >
-                      <div className="relative mb-2 overflow-hidden rounded-xl border border-white/10">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">
+                  {groupVideos.map((video) => (
+                    <button key={video.id} onClick={() => setOpenVideo(video)} className="group text-left">
+                      <div className="relative mb-2 overflow-hidden rounded-lg">
                         <img
                           src={video.thumbnailUrl}
                           alt={video.title}
-                          className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          className="aspect-video w-full object-cover transition-opacity duration-300 group-hover:opacity-80"
                         />
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                          <Play className="h-8 w-8 text-white" fill="currentColor" />
-                        </div>
-                        <span className="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[10px] font-medium text-gray-200">
+                        <span className="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[11px] text-gray-200 tabular-nums">
                           {video.duration}
                         </span>
                       </div>
-                      <p className="truncate text-sm font-semibold text-white">{video.title}</p>
-                      <p className="text-xs text-gray-500">{video.year}</p>
-                    </motion.button>
+                      <p className="truncate text-sm font-medium text-white">{video.title}</p>
+                      <p className="text-sm text-gray-500">{video.year}</p>
+                    </button>
                   ))}
                 </div>
-              </div>
+              </section>
             );
           })}
         </div>
 
-        {/* Coming attractions */}
-        <motion.a
+        {/* Now building */}
+        <a
           href="https://investinconnection.com"
           target="_blank"
           rel="noopener noreferrer"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="group mt-12 flex flex-col gap-4 rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/10 via-white/5 to-transparent p-5 transition-all hover:border-accent/60 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+          className="group mt-16 flex items-center justify-between gap-6 rounded-xl border border-white/10 p-6 transition-colors hover:border-white/25 sm:p-8"
         >
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-white/10">
-              <Rocket className="h-5 w-5 text-yellow" />
-            </div>
-            <div>
-              <span className="mb-1 inline-flex items-center rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gray-300">
-                Coming Attractions
-              </span>
-              <h3 className="text-xl font-bold text-white sm:text-2xl">Connect for Success (C4S)</h3>
-              <p className="text-sm text-gray-400">A platform that helps managers and teams communicate better.</p>
-            </div>
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wider text-gray-500">Now building</p>
+            <h3 className="mt-1 text-xl font-semibold text-white sm:text-2xl">Connect for Success (C4S)</h3>
+            <p className="mt-1 text-sm text-gray-400">A platform that helps managers and teams communicate better.</p>
           </div>
-          <span className="flex flex-shrink-0 items-center gap-1.5 self-start rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white transition-colors group-hover:bg-white/20 sm:self-center">
-            Learn more
-            <ArrowUpRight className="h-4 w-4" />
-          </span>
-        </motion.a>
+          <ArrowUpRight className="h-5 w-5 flex-shrink-0 text-gray-500 transition-colors group-hover:text-white" />
+        </a>
 
         {/* Credits */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          className="mt-12 border-t border-white/10 pt-8 sm:mt-16"
-        >
-          <p className="mb-4 text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-gray-500">Credits</p>
-          <div className="mx-auto max-w-2xl space-y-2 text-center">
-            {sortedExperiences.map((exp) => (
-              <p key={exp.id} className="text-sm text-gray-400">
-                <span className="font-semibold text-gray-200">{exp.title}</span>
-                <span className="text-gray-600"> — </span>
-                {exp.company}
-                <span className="text-gray-600"> · </span>
-                {exp.startYear}
-                {exp.endYear ? `–${exp.endYear}` : "–Present"}
-              </p>
-            ))}
+        <section className="mt-16 grid gap-10 border-t border-white/10 pt-10 md:grid-cols-2">
+          <div>
+            <h2 className="mb-4 text-xs font-medium uppercase tracking-wider text-gray-500">Credits</h2>
+            <ul className="space-y-2">
+              {sortedExperiences.map((exp) => (
+                <li key={exp.id} className="text-sm text-gray-400">
+                  <span className="text-gray-200">{exp.title}</span>, {exp.company} ·{" "}
+                  <span className="whitespace-nowrap">
+                    {exp.startYear}
+                    {exp.endYear ? `–${exp.endYear}` : "–Present"}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
+          <div>
+            <h2 className="mb-4 text-xs font-medium uppercase tracking-wider text-gray-500">Recognition</h2>
+            <RecognitionList tone="dark" />
+          </div>
+        </section>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-5 text-sm text-gray-400">
-            <a href="mailto:jlurie.12@gmail.com" className="flex items-center gap-1.5 hover:text-white hover:underline">
-              <Mail className="h-3.5 w-3.5" />
-              jlurie.12@gmail.com
-            </a>
-            <a
-              href="https://linkedin.com/in/jlurie"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-white hover:underline"
-            >
-              <Linkedin className="h-3.5 w-3.5" />
-              linkedin.com/in/jlurie
-            </a>
-            <span className="flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5" />
-              Los Angeles, CA
-            </span>
-          </div>
-        </motion.div>
+        <ContactFooter tone="dark" />
       </div>
 
       <Dialog open={!!openVideo} onOpenChange={(open) => !open && setOpenVideo(null)}>
-        <DialogContent className="max-w-4xl w-[95vw] max-h-[88vh] overflow-hidden rounded-[24px] p-0">
+        <DialogContent className="max-w-4xl w-[95vw] max-h-[88vh] overflow-hidden rounded-xl p-0">
           <DialogTitle className="sr-only">{openVideo?.title}</DialogTitle>
           <DialogDescription className="sr-only">{openVideo?.description}</DialogDescription>
           {openVideo && (
@@ -229,23 +170,17 @@ export default function TheatreView() {
                 <iframe
                   src={getEmbedUrl(openVideo.vimeoUrl)}
                   title={openVideo.title}
-                  className="h-full w-full rounded-lg"
+                  className="h-full w-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
               </div>
               <div className="p-4 sm:p-6">
-                <div className="mb-3 inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-gray-600">
-                  {openVideo.category}
-                </div>
-                <h3 className="mb-2 text-xl font-bold text-primary sm:text-2xl">{openVideo.title}</h3>
-                <p className="mb-4 leading-relaxed text-gray-600">{openVideo.description}</p>
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                  <span className="text-sm text-gray-500">
-                    {openVideo.category} • {openVideo.year}
-                  </span>
-                  <span className="text-sm text-gray-500">{openVideo.duration}</span>
-                </div>
+                <h3 className="text-xl font-semibold tracking-tight text-gray-900">{openVideo.title}</h3>
+                <p className="mt-2 leading-relaxed text-gray-600">{openVideo.description}</p>
+                <p className="mt-3 text-sm text-gray-500">
+                  {openVideo.category} · {openVideo.year} · {openVideo.duration}
+                </p>
               </div>
             </div>
           )}
