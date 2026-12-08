@@ -386,7 +386,7 @@ export class MemStorage implements IStorage {
       {
         title: "Welcome Campers Season 3",
         description:
-          "Produced documentary-style live music video series filmed in Austin, Texas, showcasing emerging artists and creative talent in intimate performance settings.",
+          "Documentary-style live music series filmed in Austin, Texas, featuring emerging artists.",
         vimeoUrl: "https://vimeo.com/159641323",
         thumbnailUrl:
           "/attached_assets/Welcome Campers 3 _01_1749858039158.JPG",
@@ -398,7 +398,7 @@ export class MemStorage implements IStorage {
       {
         title: "Brian Wilson - Little Kids Rock Benefit",
         description:
-          "Executive Produced intimate performance by Beach Boys legend Brian Wilson for Little Kids Rock charity benefit, featuring a live version of Love & Mercy.",
+          "Executive produced Brian Wilson performing \"Love & Mercy\" at a benefit for Little Kids Rock.",
         vimeoUrl: "https://www.youtube.com/watch?v=8JkhcP-fDfE",
         thumbnailUrl:
           "/attached_assets/Brian Wilson Little Kids Rock_1749669382052.jpg",
@@ -410,7 +410,7 @@ export class MemStorage implements IStorage {
       {
         title: "Jim James - Studio Session",
         description:
-          "Intimate studio session with My Morning Jacket frontman Jim James, capturing the essence of his stripped-down arrangements and raw musical talent for his solo LP.",
+          "Studio session with My Morning Jacket's Jim James for his solo LP.",
         vimeoUrl: "https://www.youtube.com/watch?v=wNf6qdr1loA",
         thumbnailUrl: "/attached_assets/Jim James Studio_02_1749669234911.jpg",
         duration: "1:00",
@@ -421,7 +421,7 @@ export class MemStorage implements IStorage {
       {
         title: "Zocdoc - Introducing Doctors",
         description:
-          "Commercial content introducing Zocdoc's platform to healthcare professionals, demonstrating the value proposition for medical practices and patient connection.",
+          "Spot introducing Zocdoc's platform to doctors and medical practices.",
         vimeoUrl: "https://www.youtube.com/watch?v=FrKMKdRmqwc",
         thumbnailUrl: "/attached_assets/Zocdoc_01_1749669530369.png",
         duration: "0:30",
@@ -432,7 +432,7 @@ export class MemStorage implements IStorage {
       {
         title: "SeatGeek - Wild Child",
         description:
-          "Commercial content for SeatGeek focused on a narrative of fans connecting over live music performance and event experiences.",
+          "SeatGeek spot about fans connecting over live music.",
         vimeoUrl: "https://www.youtube.com/watch?v=RWOVYCYhWk0",
         thumbnailUrl: "/attached_assets/image_1749858345629.png",
         duration: "0:30",
@@ -443,7 +443,7 @@ export class MemStorage implements IStorage {
       {
         title: "Chicano Batman - KEXP Session",
         description:
-          "Produced and edited this live performance session of Chicano Batman for KEXP, showcasing intimate artist collaboration and multi-camera production in non-traditional environments.",
+          "Produced and edited Chicano Batman's live session for KEXP.",
         vimeoUrl: "https://www.youtube.com/watch?v=adWjEdqzhbc&t",
         thumbnailUrl: "/attached_assets/image_1749860026910.png",
         duration: "1:03:00",
@@ -454,7 +454,7 @@ export class MemStorage implements IStorage {
       {
         title: "Madecraft Educational Content",
         description:
-          "115+ professional development courses produced for LinkedIn Learning, Coursera, Microsoft, and Pluralsight reaching 2.7M+ learners worldwide.",
+          "115+ courses for LinkedIn Learning, Coursera, Microsoft and Pluralsight, reaching 2.7M+ learners.",
         vimeoUrl: "https://vimeo.com/928586383",
         thumbnailUrl:
           "/attached_assets/*Madecraft Courses live on Platform_1749669292583.png",
