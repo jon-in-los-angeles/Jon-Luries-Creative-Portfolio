@@ -1,78 +1,52 @@
-import { pgTable, text, serial, integer, boolean, jsonb } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
-import { z } from "zod";
+// Shapes of the content the API serves. The content itself lives in server/storage.ts.
 
-export const projects = pgTable("projects", {
-  id: serial("id").primaryKey(),
-  title: text("title").notNull(),
-  category: text("category").notNull(),
-  client: text("client").notNull(),
-  role: text("role").notNull(),
-  description: text("description").notNull(),
-  imageUrl: text("image_url").notNull(),
-  challenges: jsonb("challenges").$type<string[]>().notNull(),
-  results: jsonb("results").$type<string[]>().notNull(),
-  featured: boolean("featured").default(false),
-  year: integer("year").notNull(),
-  tags: jsonb("tags").$type<string[]>().notNull(),
-});
+export type Project = {
+  id: number;
+  title: string;
+  category: string;
+  client: string;
+  role: string;
+  description: string;
+  imageUrl: string;
+  challenges: string[];
+  results: string[];
+  featured: boolean | null;
+  year: number;
+  tags: string[];
+};
 
-export const experiences = pgTable("experiences", {
-  id: serial("id").primaryKey(),
-  title: text("title").notNull(),
-  company: text("company").notNull(),
-  location: text("location").notNull(),
-  startYear: integer("start_year").notNull(),
-  endYear: integer("end_year"),
-  description: text("description").notNull(),
-  highlights: jsonb("highlights").$type<string[]>(),
-  icon: text("icon").notNull(),
-  color: text("color").notNull(),
-});
+export type Experience = {
+  id: number;
+  title: string;
+  company: string;
+  location: string;
+  startYear: number;
+  endYear: number | null;
+  description: string;
+  highlights: string[] | null;
+  icon: string;
+  color: string;
+};
 
-export const contactMessages = pgTable("contact_messages", {
-  id: serial("id").primaryKey(),
-  name: text("name").notNull(),
-  email: text("email").notNull(),
-  projectType: text("project_type").notNull(),
-  message: text("message").notNull(),
-  createdAt: text("created_at").notNull(),
-});
+export type ContactMessage = {
+  id: number;
+  name: string;
+  email: string;
+  projectType: string;
+  message: string;
+  createdAt: string;
+};
 
-export const videos = pgTable("videos", {
-  id: serial("id").primaryKey(),
-  title: text("title").notNull(),
-  description: text("description").notNull(),
-  vimeoUrl: text("vimeo_url").notNull(),
-  thumbnailUrl: text("thumbnail_url").notNull(),
-  duration: text("duration").notNull(),
-  year: integer("year").notNull(),
-  category: text("category").notNull(),
-  featured: boolean("featured").default(false),
-});
+export type InsertContactMessage = Omit<ContactMessage, "id" | "createdAt">;
 
-export const insertProjectSchema = createInsertSchema(projects).omit({
-  id: true,
-});
-
-export const insertExperienceSchema = createInsertSchema(experiences).omit({
-  id: true,
-});
-
-export const insertContactMessageSchema = createInsertSchema(contactMessages).omit({
-  id: true,
-  createdAt: true,
-});
-
-export const insertVideoSchema = createInsertSchema(videos).omit({
-  id: true,
-});
-
-export type Project = typeof projects.$inferSelect;
-export type InsertProject = z.infer<typeof insertProjectSchema>;
-export type Experience = typeof experiences.$inferSelect;
-export type InsertExperience = z.infer<typeof insertExperienceSchema>;
-export type ContactMessage = typeof contactMessages.$inferSelect;
-export type InsertContactMessage = z.infer<typeof insertContactMessageSchema>;
-export type Video = typeof videos.$inferSelect;
-export type InsertVideo = z.infer<typeof insertVideoSchema>;
+export type Video = {
+  id: number;
+  title: string;
+  description: string;
+  vimeoUrl: string;
+  thumbnailUrl: string;
+  duration: string;
+  year: number;
+  category: string;
+  featured: boolean | null;
+};

@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* These variables hold complete hsl() colors. Use var(--x) directly; wrapping one
+   again (hsl(var(--x))) is invalid CSS and fails silently. For transparency use
+   color-mix(in srgb, var(--x) 50%, transparent). */
 :root {
   --background: hsl(0, 0%, 100%);
   --foreground: hsl(20, 14.3%, 4.1%);

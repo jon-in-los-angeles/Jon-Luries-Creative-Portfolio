@@ -1,16 +1,9 @@
-import {
-  projects,
-  experiences,
-  contactMessages,
-  videos,
-  type Project,
-  type Experience,
-  type ContactMessage,
-  type Video,
-  type InsertProject,
-  type InsertExperience,
-  type InsertContactMessage,
-  type InsertVideo,
+import type {
+  Project,
+  Experience,
+  ContactMessage,
+  Video,
+  InsertContactMessage,
 } from "@shared/schema";
 
 export interface IStorage {

@@ -1,3 +1,5 @@
+// Bump this whenever the site's look changes, so returning visitors drop their
+// cached copy. Every URL in STATIC_CACHE_URLS must exist, or the worker won't install.
 const CACHE_NAME = 'jl-portfolio-v19';
 const STATIC_CACHE_URLS = [
   '/',
