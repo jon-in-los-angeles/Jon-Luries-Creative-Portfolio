@@ -105,6 +105,11 @@ export default function Portfolio() {
               on 150+ live music sessions. In all I've produced 245 videos, with 29.8M+ views on YouTube.
             </p>
             <p>
+              I also build software, from real-time tools to AI-powered production automation. At Madecraft I led a
+              cross-functional team building our internal production tools, including an AI system that generates the
+              overlay slides for course videos and automations built on Google Apps Script and the OpenAI API.
+            </p>
+            <p>
               Now I run 12 Grand LLC, a creative agency and consultancy, where I'm building{" "}
               <a href="https://investinconnection.com" target="_blank" rel="noopener noreferrer" className={link}>
                 Connect for Success
