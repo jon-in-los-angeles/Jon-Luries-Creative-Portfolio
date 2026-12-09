@@ -10,6 +10,7 @@ import RecognitionList from "@/components/recognition";
 import { WEBBY_2026_URL } from "@/lib/recognition";
 import {
   certifications,
+  education,
   experiences,
   photos,
   posters,
@@ -141,7 +142,7 @@ export default function Portfolio() {
               Jon Lurie
             </h1>
             <p className="mt-2 text-lg text-gray-600">
-              Creative producer and partnerships strategist in Los Angeles
+              Creative producer and product lead in Los Angeles
             </p>
             <a
               href={WEBBY_2026_URL}
@@ -163,15 +164,14 @@ export default function Portfolio() {
                 with 29.8M+ views on YouTube.
               </p>
               <p>
-                I also build software, from real-time tools to AI-powered
-                production automation. At Madecraft I led a cross-functional
-                team building our internal production tools, including an AI
-                system that generates the overlay slides for course videos and
-                automations built on Google Apps Script and the OpenAI API.
+                I also lead product and build software with AI coding agents. I
+                write the specs and the tests each change has to pass, review
+                every release on staging, and decide what ships. At Madecraft I
+                led the team that built our production tools, including an AI
+                system that generates the overlay slides for course videos.
               </p>
               <p>
-                Now I run 12 Grand LLC, a creative agency and consultancy, where
-                I'm building{" "}
+                Now I run 12 Grand LLC, where I lead{" "}
                 <a
                   href="https://investinconnection.com"
                   target="_blank"
@@ -180,7 +180,12 @@ export default function Portfolio() {
                 >
                   Connect for Success
                 </a>
-                , a platform that helps managers and teams communicate better.
+                , a communication coaching platform based on Dr. Steven Lurie's
+                book. Its rules engine gives the same two people the same advice
+                every time, and the AI coach I'm testing on top of it can only
+                use that advice. I've also built ChefOS, which turns a photo or
+                voice note of a recipe into a clean recipe and shopping list,
+                and a live-call coaching tool for partnership deals.
               </p>
             </div>
 
@@ -264,10 +269,18 @@ export default function Portfolio() {
         <Section title="Recognition">
           <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2">
             <RecognitionList />
-            <p className="text-sm text-gray-600">
-              <span className="font-medium text-gray-900">Certifications:</span>{" "}
-              {certifications.join(", ")}.
-            </p>
+            <div className="space-y-2 text-sm text-gray-600">
+              <p>
+                <span className="font-medium text-gray-900">
+                  Certifications:
+                </span>{" "}
+                {certifications.join(", ")}.
+              </p>
+              <p>
+                <span className="font-medium text-gray-900">Education:</span>{" "}
+                {education}.
+              </p>
+            </div>
           </div>
         </Section>
 

@@ -41,7 +41,7 @@ export const work: WorkItem[] = [
   {
     title: "C4S Enterprise",
     description:
-      "A communication coaching app I designed and built, based on the Connect for Success method. Find your style, add the people you work with, and get advice for meetings, emails, feedback and conflict.",
+      "The Connect for Success web app and Slack app, which I lead and ship with AI coding agents. Find your style, add the people you work with, and get advice for meetings, emails, feedback and conflict.",
     when: "Now",
     image: "/media/work/c4s-enterprise",
     href: "https://enterprise.investinconnection.com",
@@ -104,13 +104,31 @@ export const work: WorkItem[] = [
 
 export const experiences: Experience[] = [
   {
-    title: "Founder & Creative Partnerships Strategist",
+    title: "Founder & Head of Product",
     company: "12 Grand LLC",
     location: "Los Angeles, CA",
     startYear: 2025,
     endYear: null,
     description:
-      "Developing experiential partnerships, creator campaigns, and pitch strategies that connect music talent with global brands, including Shure and L'Acoustics.",
+      "Lead product for Connect for Success, a workplace communication coaching platform based on Dr. Steven Lurie's book, with AI coding agents as the engineering team. Also develop partnerships that connect music talent with brands, including Shure and L'Acoustics.",
+    highlights: [
+      "Shipped a web app and Slack app that run on one rules engine, so every piece of advice traces back to the book.",
+      "Designed an AI coach that can only use advice the engine returns and shows its source beside every reply, with a 30-situation test set and review by the author before launch.",
+      "Built outcome tracking into the product: people say how a conversation went, and those who skipped the advice form the comparison group.",
+    ],
+  },
+  {
+    title: "Data Entry Associate, LA Showroom",
+    company: "Babylist (via Pyramid Consulting)",
+    location: "Los Angeles, CA",
+    startYear: 2026,
+    endYear: null,
+    description:
+      "Create and test the QR codes that take shoppers from products in Babylist's LA showroom to the Babylist app: about 10,000 so far, including 600 in one week.",
+    highlights: [
+      "Added spreadsheet formulas for consistent naming and grouping that cut code creation time by about half.",
+      "Gave detailed feedback that shaped a new internal QR-code tool built by Babylist's AI Enablement Architect.",
+    ],
   },
   {
     title: "Senior Learning Content & Innovations Producer",
@@ -223,6 +241,8 @@ export const posters: Photo[] = [
 
 export const certifications = [
   "Microsoft 365 Project Management",
-  "Agile",
-  "Anthropic AI Fluency",
+  "Atlassian Agile Project Management Professional",
+  "Anthropic AI Fluency: Framework & Foundations",
 ];
+
+export const education = "BA, Communication, The Ohio State University";
