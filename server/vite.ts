@@ -76,10 +76,22 @@ export function serveStatic(app: Express) {
     );
   }
 
+  // File names under /assets change whenever their contents do, so browsers
+  // can keep them for good. Images are renamed less reliably: keep them a day.
+  app.use(
+    "/assets",
+    express.static(path.join(distPath, "assets"), {
+      immutable: true,
+      maxAge: "1y",
+    }),
+  );
+  app.use(
+    "/media",
+    express.static(path.join(distPath, "media"), { maxAge: "1d" }),
+  );
   app.use(express.static(distPath));
 
-  // fall through to index.html if the file doesn't exist
-  app.use("*", (_req, res) => {
-    res.sendFile(path.resolve(distPath, "index.html"));
+  app.use((_req, res) => {
+    res.status(404).sendFile(path.resolve(distPath, "404.html"));
   });
 }

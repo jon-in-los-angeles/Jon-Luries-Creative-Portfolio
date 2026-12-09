@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { Play, X } from "lucide-react";
+import { ArrowUpRight, Play, X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -9,78 +8,15 @@ import {
 } from "@/components/ui/dialog";
 import RecognitionList from "@/components/recognition";
 import { WEBBY_2026_URL } from "@/lib/recognition";
-import type { Video, Experience } from "@shared/schema";
-
-type Photo = { src: string; caption: string };
-
-const photos: Photo[] = [
-  {
-    src: "/attached_assets/gallery/jim-james-session.jpg",
-    caption: "Jim James (My Morning Jacket), studio session",
-  },
-  {
-    src: "/attached_assets/gallery/talib-kweli-session.jpg",
-    caption:
-      "Talib Kweli at Area 51 NYC, with Michelle Williams (Destiny's Child)",
-  },
-  {
-    src: "/attached_assets/gallery/calliope-musicals-live.jpg",
-    caption: "Calliope Musicals, live at Welcome Campers S4",
-  },
-  {
-    src: "/attached_assets/gallery/bad-marriage-otm-performance.jpg",
-    caption: "The Bad Marriage, On The Mountain S3",
-  },
-  {
-    src: "/attached_assets/gallery/seatgeek-judah-friedlander-commercial.jpg",
-    caption: "SeatGeek MLS All-Star commercial, with Judah Friedlander",
-  },
-  {
-    src: "/attached_assets/gallery/welcome-campers-basketball.jpg",
-    caption: "Welcome Campers S4",
-  },
-];
-
-const posters: Photo[] = [
-  {
-    src: "/attached_assets/gallery/cage-the-elephant-poster.jpg",
-    caption: "Wild Honey Pie Buzzsession: Cage The Elephant",
-  },
-  {
-    src: "/attached_assets/gallery/on-the-boat-poster.jpg",
-    caption: "On The Boat, at Newport Folk",
-  },
-  {
-    src: "/attached_assets/gallery/beehive-sxsw-poster.jpg",
-    caption: "The Beehive, at SXSW",
-  },
-  {
-    src: "/attached_assets/gallery/matt-corby-tour-poster.jpg",
-    caption: "Matt Corby, Telluric Tour",
-  },
-  {
-    src: "/attached_assets/gallery/spooky-mansion-poster.jpg",
-    caption: "Spooky Mansion",
-  },
-  {
-    src: "/attached_assets/gallery/welcome-campers-s3-poster.jpg",
-    caption: "Welcome Campers, Season 3",
-  },
-  {
-    src: "/attached_assets/gallery/phox-on-the-house-poster.jpg",
-    caption: "Phox, On The House",
-  },
-  {
-    src: "/attached_assets/gallery/the-wick-lineup-poster.jpg",
-    caption: "The Wick",
-  },
-];
-
-const certifications = [
-  "Microsoft 365 Project Management",
-  "Agile",
-  "Anthropic AI Fluency",
-];
+import {
+  certifications,
+  experiences,
+  photos,
+  posters,
+  work,
+  type Photo,
+  type WorkItem,
+} from "@/content";
 
 const link =
   "underline decoration-gray-300 underline-offset-4 transition-colors hover:decoration-gray-900";
@@ -97,17 +33,6 @@ function embedUrl(url: string) {
   return url;
 }
 
-function useApi<T>(path: string) {
-  return useQuery<T>({
-    queryKey: [path],
-    queryFn: async () => {
-      const response = await fetch(path);
-      if (!response.ok) throw new Error(`Failed to load ${path}`);
-      return response.json();
-    },
-  });
-}
-
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-16 border-t border-gray-200 pt-8 sm:mt-20">
@@ -117,14 +42,95 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+function WorkCard({
+  item,
+  featured,
+  onPlay,
+}: {
+  item: WorkItem;
+  featured: boolean;
+  onPlay: () => void;
+}) {
+  const Icon = item.video ? Play : ArrowUpRight;
+  const className = `group block w-full text-left ${
+    featured
+      ? "grid items-center gap-x-8 gap-y-4 lg:grid-cols-[2fr_1fr]"
+      : "flex items-start gap-4 sm:block"
+  }`;
+  const body = (
+    <>
+      <div
+        className={`relative overflow-hidden rounded-lg bg-gray-100 ${
+          featured ? "" : "w-28 flex-shrink-0 sm:w-full"
+        }`}
+      >
+        <img
+          src={`${item.image}-640.webp`}
+          srcSet={`${item.image}-640.webp 640w, ${item.image}-1280.webp 1280w`}
+          sizes={
+            featured
+              ? "(min-width: 1024px) 693px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 48px)"
+              : "(min-width: 1024px) 341px, (min-width: 640px) calc(50vw - 52px), 112px"
+          }
+          width={640}
+          height={360}
+          alt=""
+          loading={featured ? undefined : "lazy"}
+          decoding="async"
+          className="aspect-video w-full object-cover"
+        />
+        <div className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-inset ring-black/10" />
+        <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
+          <Icon
+            className={featured ? "h-8 w-8 text-white" : "h-6 w-6 text-white"}
+            fill={item.video ? "currentColor" : "none"}
+          />
+        </div>
+      </div>
+      <div className={featured ? "" : "min-w-0 flex-1 sm:mt-3"}>
+        <div className="flex items-baseline justify-between gap-4">
+          <h3
+            className={`font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4 ${
+              featured ? "text-xl" : ""
+            }`}
+          >
+            {item.title}
+          </h3>
+          <span className="flex-shrink-0 text-sm text-gray-500 tabular-nums">
+            {item.when}
+          </span>
+        </div>
+        <p
+          className={`mt-1 leading-relaxed text-gray-600 ${featured ? "" : "text-sm"}`}
+        >
+          {item.description}
+        </p>
+      </div>
+    </>
+  );
+
+  if (item.video) {
+    return (
+      <button onClick={onPlay} className={className}>
+        {body}
+      </button>
+    );
+  }
+  return (
+    <a
+      href={item.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {body}
+    </a>
+  );
+}
+
 export default function Portfolio() {
-  const [openVideo, setOpenVideo] = useState<Video | null>(null);
+  const [openVideo, setOpenVideo] = useState<WorkItem | null>(null);
   const [openPhoto, setOpenPhoto] = useState<Photo | null>(null);
-
-  const { data: videos = [] } = useApi<Video[]>("/api/videos");
-  const { data: experiences = [] } = useApi<Experience[]>("/api/experiences");
-
-  const sortedVideos = [...videos].sort((a, b) => b.year - a.year);
 
   return (
     <div className="min-h-screen bg-white text-gray-900">
@@ -178,9 +184,15 @@ export default function Portfolio() {
               </p>
             </div>
 
-            <p className="mt-6 flex gap-5 text-sm">
-              <a href="mailto:jlurie.12@gmail.com" className={link}>
-                Email
+            <p className="mt-8 text-[17px] text-gray-900">
+              I'm available for new work, freelance or full-time.
+            </p>
+            <p className="mt-4 flex items-center gap-6 text-sm">
+              <a
+                href="mailto:jlurie.12@gmail.com"
+                className="rounded-md bg-gray-900 px-4 py-2 font-medium text-white transition-colors hover:bg-gray-700"
+              >
+                Get in touch
               </a>
               <a
                 href="https://linkedin.com/in/jlurie"
@@ -193,81 +205,35 @@ export default function Portfolio() {
             </p>
           </div>
           <img
-            src="/attached_assets/gallery/jon-lurie-portrait.jpg"
+            src="/media/portrait-720.webp"
+            width={720}
+            height={960}
             alt="Jon Lurie"
             className="hidden aspect-[3/4] w-full rounded-lg object-cover md:block"
-            style={{ objectPosition: "50% 40%" }}
           />
         </header>
 
         <Section title="Work">
           <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {sortedVideos.map((video, index) => {
-              const featured = index === 0;
-              return (
-                <li
-                  key={video.id}
-                  className={featured ? "sm:col-span-2 lg:col-span-3" : ""}
-                >
-                  <button
-                    onClick={() => setOpenVideo(video)}
-                    className={`group w-full text-left ${
-                      featured
-                        ? "grid items-center gap-x-8 gap-y-4 lg:grid-cols-[2fr_1fr]"
-                        : "flex items-start gap-4 sm:block"
-                    }`}
-                  >
-                    <div
-                      className={`relative overflow-hidden rounded-lg ${
-                        featured ? "" : "w-28 flex-shrink-0 sm:w-full"
-                      }`}
-                    >
-                      <img
-                        src={video.thumbnailUrl}
-                        alt=""
-                        className="aspect-video w-full object-cover"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
-                        <Play
-                          className={
-                            featured
-                              ? "h-8 w-8 text-white"
-                              : "h-6 w-6 text-white"
-                          }
-                          fill="currentColor"
-                        />
-                      </div>
-                    </div>
-                    <div className={featured ? "" : "min-w-0 flex-1 sm:mt-3"}>
-                      <div className="flex items-baseline justify-between gap-4">
-                        <h3
-                          className={`font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4 ${
-                            featured ? "text-xl" : ""
-                          }`}
-                        >
-                          {video.title}
-                        </h3>
-                        <span className="text-sm text-gray-500 tabular-nums">
-                          {video.year}
-                        </span>
-                      </div>
-                      <p
-                        className={`mt-1 leading-relaxed text-gray-600 ${featured ? "" : "text-sm"}`}
-                      >
-                        {video.description}
-                      </p>
-                    </div>
-                  </button>
-                </li>
-              );
-            })}
+            {work.map((item, index) => (
+              <li
+                key={item.title}
+                className={index === 0 ? "sm:col-span-2 lg:col-span-3" : ""}
+              >
+                <WorkCard
+                  item={item}
+                  featured={index === 0}
+                  onPlay={() => setOpenVideo(item)}
+                />
+              </li>
+            ))}
           </ul>
         </Section>
 
         <Section title="Experience">
           <ol className="grid gap-x-16 gap-y-10 lg:grid-cols-2">
             {experiences.map((experience) => (
-              <li key={experience.id}>
+              <li key={experience.company}>
                 <p className="text-sm text-gray-500 tabular-nums">
                   {experience.startYear}–{experience.endYear ?? "now"}
                 </p>
@@ -309,12 +275,15 @@ export default function Portfolio() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {photos.map((photo) => (
               <button
-                key={photo.src}
+                key={photo.image}
                 onClick={() => setOpenPhoto(photo)}
                 className="overflow-hidden rounded bg-gray-100"
               >
                 <img
-                  src={photo.src}
+                  src={`${photo.image}-640.webp`}
+                  width={640}
+                  height={427}
+                  decoding="async"
                   alt={photo.caption}
                   loading="lazy"
                   className="aspect-[3/2] w-full object-cover transition-opacity hover:opacity-90"
@@ -328,12 +297,15 @@ export default function Portfolio() {
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
             {posters.map((poster) => (
               <button
-                key={poster.src}
+                key={poster.image}
                 onClick={() => setOpenPhoto(poster)}
                 className="overflow-hidden rounded bg-gray-100"
               >
                 <img
-                  src={poster.src}
+                  src={`${poster.image}-320.webp`}
+                  width={320}
+                  height={320}
+                  decoding="async"
                   alt={poster.caption}
                   loading="lazy"
                   className="aspect-square w-full object-cover transition-opacity hover:opacity-90"
@@ -379,7 +351,7 @@ export default function Portfolio() {
               </button>
               <div className="aspect-video bg-black">
                 <iframe
-                  src={embedUrl(openVideo.vimeoUrl)}
+                  src={embedUrl(openVideo.video ?? "")}
                   title={openVideo.title}
                   className="h-full w-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -416,7 +388,7 @@ export default function Portfolio() {
                 <X size={18} />
               </button>
               <img
-                src={openPhoto.src}
+                src={`${openPhoto.image}.webp`}
                 alt={openPhoto.caption}
                 className="max-h-[75vh] w-full bg-black object-contain"
               />

@@ -1,21 +1,16 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
-
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <main className="mx-auto max-w-6xl px-6 py-16 text-gray-900 sm:px-10 sm:py-24">
+      <h1 className="text-2xl font-semibold tracking-tight">Page not found</h1>
+      <p className="mt-3 text-gray-600">
+        There's nothing at this address.{" "}
+        <a
+          href="/"
+          className="underline decoration-gray-300 underline-offset-4 transition-colors hover:decoration-gray-900"
+        >
+          Go to jonlurie.com
+        </a>
+      </p>
+    </main>
   );
 }
