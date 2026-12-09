@@ -41,7 +41,7 @@ export const work: WorkItem[] = [
   {
     title: "C4S Enterprise",
     description:
-      "The Connect for Success web app and Slack app, which I lead and ship with AI coding agents. Find your style, add the people you work with, and get advice for meetings, emails, feedback and conflict.",
+      "Invest In Connection's web app and Slack app for teams, which I lead and ship with AI coding agents. Find your style, add the people you work with, and get advice for meetings, emails, feedback and conflict.",
     when: "Now",
     image: "/media/work/c4s-enterprise",
     href: "https://enterprise.investinconnection.com",
@@ -49,7 +49,7 @@ export const work: WorkItem[] = [
   {
     title: "Madecraft Educational Content",
     description:
-      "115+ courses for LinkedIn Learning, Coursera, Microsoft and Pluralsight, reaching 2.7M+ learners.",
+      "115+ courses for LinkedIn Learning, Coursera, Microsoft and Pluralsight, reaching 3.2M+ learners.",
     when: "2024",
     image: "/media/work/madecraft-courses",
     video: "https://vimeo.com/928586383",
@@ -110,7 +110,7 @@ export const experiences: Experience[] = [
     startYear: 2025,
     endYear: null,
     description:
-      "Lead product for Connect for Success, a workplace communication coaching platform based on Dr. Steven Lurie's book, with AI coding agents as the engineering team. Also develop partnerships that connect music talent with brands, including Shure and L'Acoustics.",
+      "Lead product for Invest In Connection, a coaching platform that helps people prepare for the conversations that shape their work, with AI coding agents as the engineering team. Its engine is built on Dr. Steven Lurie's book, Connect for Success. Also develop partnerships that connect music talent with brands, including Shure and L'Acoustics.",
     highlights: [
       "Shipped a web app and Slack app that run on one rules engine, so every piece of advice traces back to the book.",
       "Designed an AI coach that can only use advice the engine returns and shows its source beside every reply, with a 30-situation test set and review by the author before launch.",
@@ -137,7 +137,7 @@ export const experiences: Experience[] = [
     startYear: 2021,
     endYear: 2025,
     description:
-      "Produced 115+ premium video courses reaching 2.7M+ learners across LinkedIn Learning, Coursera, Microsoft, and Pluralsight. Led a cross-functional team to build custom tools that streamlined the video production process.",
+      "Produced 115+ premium video courses reaching 3.2M+ learners across LinkedIn Learning, Coursera, Microsoft, and Pluralsight. Led a cross-functional team to build custom tools that streamlined the video production process.",
     highlights: [
       "Produced Delegation Strategies for People-Leaders (Carol Parker Walsh Consulting Group), a 2026 Webby Award Honoree for Best Thought Leadership.",
     ],

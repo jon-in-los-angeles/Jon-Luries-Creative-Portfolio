@@ -157,7 +157,7 @@ export default function Portfolio() {
               <p>
                 I produce video, live events and online learning. Most recently
                 I produced 115+ courses at Madecraft for LinkedIn Learning,
-                Coursera, Microsoft and Pluralsight, reaching 2.7M+ learners.
+                Coursera, Microsoft and Pluralsight, reaching 3.2M+ learners.
                 Before that I made branded work for SeatGeek and Zocdoc at
                 Melogold, and ran production at The Wild Honey Pie, where we put
                 on 150+ live music sessions. In all I've produced 245 videos,
@@ -178,14 +178,16 @@ export default function Portfolio() {
                   rel="noopener noreferrer"
                   className={link}
                 >
-                  Connect for Success
+                  Invest In Connection
                 </a>
-                , a communication coaching platform based on Dr. Steven Lurie's
-                book. Its rules engine gives the same two people the same advice
-                every time, and the AI coach I'm testing on top of it can only
-                use that advice. I've also built ChefOS, which turns a photo or
-                voice note of a recipe into a clean recipe and shopping list,
-                and a live-call coaching tool for partnership deals.
+                , a coaching platform that helps people prepare for the
+                conversations that shape their work. Its rules engine is built
+                on Dr. Steven Lurie's book, Connect for Success. It gives the
+                same two people the same advice every time, and the AI coach I'm
+                designing on top of it can only use that advice. I've also built
+                ChefMate, which turns a photo or voice note of a recipe into a
+                clean recipe and shopping list, and a live-call coaching tool
+                for partnership deals.
               </p>
             </div>
 
